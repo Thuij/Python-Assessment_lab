@@ -1,16 +1,16 @@
 def count_specific_word(text, word):
     count = 0
-    words = text.split()
-
-    for w in words:
+    for w in text.split():
         if w.strip(".,!?;:").lower() == word.lower():
             count += 1
-
     return count
 
 
 def identify_most_common_word(text):
     words = text.split()
+    if not words:
+        return None
+
     word_counts = {}
 
     for word in words:
@@ -21,7 +21,7 @@ def identify_most_common_word(text):
             else:
                 word_counts[word] = 1
 
-    most_common = ""
+    most_common = None
     highest_count = 0
 
     for word in word_counts:
@@ -35,7 +35,7 @@ def identify_most_common_word(text):
 def calculate_average_word_length(text):
     words = text.split()
 
-    if len(words) == 0:
+    if not words:
         return 0
 
     total_length = 0
@@ -56,7 +56,7 @@ def count_paragraphs(text):
             count += 1
         i += 1
 
-    return count
+    return count if count > 0 else 1
 
 
 def count_sentences(text):
@@ -66,8 +66,4 @@ def count_sentences(text):
         if char in ".!?":
             count += 1
 
-    return count
-
-print(count_specific_word("This is a test. This is only a test.", "test"))
-print(count_specific_word("apple apple banana banana banana", "banana"))
-print(count_specific_word("", "test"))
+    return count if count > 0 else 1
